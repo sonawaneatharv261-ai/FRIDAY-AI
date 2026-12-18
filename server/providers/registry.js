@@ -1,9 +1,11 @@
 const providers = new Map();
 const { createGeminiProvider } = require("./gemini");
 const { createGroqProvider } = require("./groq");
+const { createOpenRouterProvider } = require("./openrouter");
 
 registerProvider("gemini", createGeminiProvider());
 registerProvider("groq", createGroqProvider());
+registerProvider("openrouter", createOpenRouterProvider());
 
 function registerProvider(name, adapter) {
   if (!/^[a-z0-9-]+$/.test(name)) {

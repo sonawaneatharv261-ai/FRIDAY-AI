@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Meet FRIDAY, your personal AI assistant for ideas, learning, and getting things done."
+    />
+    <meta name="theme-color" content="#090d18" />
+    <title>FRIDAY — Your AI companion</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="favicon.svg"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="FRIDAY home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>FRIDAY<span class="brand-period">.</span></span>
+        </a>
+
+        <button class="new-chat-button" id="new-chat" type="button">
+          <span aria-hidden="true">＋</span> New conversation
+        </button>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="nav-list" aria-label="Workspace">
+          <a class="nav-item active" href="#chat">
+            <span class="nav-icon" aria-hidden="true">◈</span> Assistant
+          </a>
+          <a class="nav-item" href="#ideas">
+            <span class="nav-icon" aria-hidden="true">✧</span> Explore ideas
+          </a>
+        </nav>
+
+        <div class="sidebar-label recent-label">RECENT</div>
+        <div class="recent-item"><span aria-hidden="true">○</span> Getting started</div>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <span class="note-sparkle" aria-hidden="true">✦</span>
+          <p>Your ideas, made brighter.</p>
+          <span>FRIDAY is here to help you learn and create.</span>
+        </div>
+        <div class="profile">
+          <div class="profile-avatar" aria-hidden="true">Y</div>
+          <div class="profile-copy"><strong>Your workspace</strong><span>Personal plan</span></div>
+          <span class="profile-menu" aria-hidden="true">•••</span>
+        </div>
+      </aside>
+
+      <main class="main-panel" id="chat">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark small" aria-hidden="true"><span></span></span>
+            <span>FRIDAY<span class="brand-period">.</span></span>
+          </div>
+          <div class="assistant-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>FRIDAY <span class="status-divider">/</span> <span class="status-text">READY TO HELP</span></span>
+          </div>
+          <button class="icon-button" id="clear-chat" type="button" aria-label="Start a new conversation" title="New conversation">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </header>
+
+        <section class="conversation" aria-label="Conversation with FRIDAY">
+          <div class="welcome" id="welcome">
+            <div class="orb-wrap" aria-hidden="true">
+              <div class="orb-orbit orbit-one"></div>
+              <div class="orb-orbit orbit-two"></div>
+              <div class="orb">
+                <span class="orb-core"></span>
+                <span class="orb-glint"></span>
+              </div>
+            </div>
+            <div class="eyebrow"><span></span> YOUR PERSONAL AI COMPANION</div>
+            <h1>Good to see you.<br /><span>What’s on your mind?</span></h1>
+            <p class="welcome-copy">I’m FRIDAY. Ask me anything, explore an idea, or let’s make something great together.</p>
+            <div class="suggestions" id="suggestions" aria-label="Try asking FRIDAY">
+              <button class="suggestion" type="button" data-prompt="Help me brainstorm a creative project">
+                <span class="suggestion-icon violet" aria-hidden="true">✧</span>
+                <span><strong>Brainstorm ideas</strong><small>Get inspired and explore</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Explain a tricky topic in a simple way">
+                <span class="suggestion-icon blue" aria-hidden="true">⌘</span>
+                <span><strong>Learn something</strong><small>Make the complex simple</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Help me plan my day">
+                <span class="suggestion-icon mint" aria-hidden="true">◷</span>
+                <span><strong>Plan your day</strong><small>Turn goals into a plan</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite" aria-label="Messages"></div>
+        </section>
+
+        <footer class="composer-area">
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="message-input">Message FRIDAY</label>
+            <textarea
+              id="message-input"
+              name="message"
+              rows="1"
+              maxlength="1000"
+              placeholder="Message FRIDAY..."
+              autocomplete="off"
+              required
+            ></textarea>
+            <div class="composer-bottom">
+              <span class="composer-hint"><span class="sparkle" aria-hidden="true">✦</span> FRIDAY can make mistakes. Check important info.</span>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>
+                <span aria-hidden="true">↑</span>
+              </button>
+            </div>
+          </form>
+          <p class="demo-note">A little curiosity goes a long way.</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -21,11 +21,12 @@ Chat history is stored in this browser. To avoid presenting old starter-demo tex
 
 - `server.js` serves the website and validates `/api/chat` requests.
 - `server/ai-service.js` defines the provider-neutral AI service and handles configuration/provider errors.
-- `server/providers/gemini.js` sends chat history to Gemini from the backend using the official `generateContent` REST API.
-- `server/providers/registry.js` registers the Gemini adapter.
+- `server/providers/gemini.js` sends chat history to Gemini from the backend using the `generateContent` REST API.
+- `server/providers/groq.js` sends chat history to Groq from the backend using its OpenAI-compatible chat completions API.
+- `server/providers/registry.js` registers the Gemini and Groq adapters.
 - `.env.example` shows the server-only settings; a real `.env` file is ignored by Git.
 
-To enable Gemini, first verify its current model availability and pricing for your account. Copy `.env.example` to `.env`, set `AI_PROVIDER=gemini`, put the selected model ID in `GEMINI_MODEL`, and add your Gemini API key to `AI_API_KEY`. The model name and key are required: FRIDAY will not make provider calls until both are configured. For cloud hosting, set `AI_PROVIDER`, `GEMINI_MODEL`, and `AI_API_KEY` in the host's private environment/secret settings; set `HOST=0.0.0.0` and the host-provided `PORT` if needed. The server adapter sends the key only in the backend request header, enforces a request timeout, validates response text, and never logs or returns the key.
+To enable Groq, first verify its current model availability and pricing for your account. Set `AI_PROVIDER=groq`, put the selected model ID in `GROQ_MODEL`, and add your Groq API key to `AI_API_KEY`. Alternatively, select `AI_PROVIDER=gemini` and configure `GEMINI_MODEL`. The model name and key are required: FRIDAY will not make provider calls until both are configured. For cloud hosting, set these values in the host's private environment/secret settings; set `HOST=0.0.0.0` and the host-provided `PORT` if needed. Provider adapters send the key only in backend request headers, enforce request timeouts, validate response text, and never log or return the key.
 
 Never put an API key in `script.js`, HTML, browser storage, screenshots, or a public repository. Keep `.env` private and rotate a key immediately if it is exposed.
 
@@ -42,4 +43,4 @@ If FRIDAY runs on a different computer, `127.0.0.1` means that computer itself, 
 
 ## Tests
 
-Run `npm test` to check static serving, security headers, request validation, provider request formatting, and the expected “AI not configured” response. Provider tests use mocked HTTP responses and do not call Gemini or verify a live AI response.
+Run `npm test` to check static serving, security headers, request validation, provider request formatting, and the expected “AI not configured” response. Provider tests use mocked HTTP responses and do not call Gemini or Groq or verify a live AI response.

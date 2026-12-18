@@ -18,7 +18,7 @@ function createAIService({
 
   return {
     get isConfigured() {
-      return Boolean(selectedProvider && apiKey?.trim() && provider);
+      return Boolean(selectedProvider && apiKey?.trim() && provider && provider.isConfigured !== false);
     },
 
     async generateReply(messages, { signal } = {}) {
@@ -40,6 +40,13 @@ function createAIService({
         throw new AIServiceError(
           "AI_KEY_MISSING",
           "The AI provider's API key is missing from the server environment.",
+          503,
+        );
+      }
+      if (provider.isConfigured === false) {
+        throw new AIServiceError(
+          "AI_MODEL_MISSING",
+          "The AI model name is missing from the server environment.",
           503,
         );
       }

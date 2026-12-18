@@ -220,14 +220,15 @@ function createServer({ aiService = createAIService() } = {}) {
 }
 
 if (require.main === module) {
-  const port = Number.parseInt(process.env.PORT || "8000", 10);
+  const host = process.env.HOST || "0.0.0.0";
+  const port = Number.parseInt(process.env.PORT || "3000", 10);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     console.error("PORT must be a valid port number.");
     process.exitCode = 1;
   } else {
     const server = createServer();
-    server.listen(port, "127.0.0.1", () => {
-      console.log(`FRIDAY is running at http://127.0.0.1:${port}`);
+    server.listen(port, host, () => {
+      console.log(`FRIDAY is listening on ${host}:${port}`);
     });
     server.on("error", (error) => {
       console.error(`FRIDAY server could not start: ${error.code || "UNKNOWN"}`);

@@ -1,4 +1,7 @@
 const providers = new Map();
+const { createGeminiProvider } = require("./gemini");
+
+registerProvider("gemini", createGeminiProvider());
 
 function registerProvider(name, adapter) {
   if (!/^[a-z0-9-]+$/.test(name)) {

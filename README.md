@@ -7,9 +7,9 @@ FRIDAY is a starter personal assistant for learning, exploring ideas, and planni
 1. Install Node.js 18 or newer.
 2. Open a terminal in this project folder.
 3. Run `npm start`.
-4. Open <http://127.0.0.1:8000>.
+4. Open <http://127.0.0.1:3000>.
 
-The server listens on `127.0.0.1` only, so it is not exposed to your local network. You do not need to install packages.
+The default server listens on `0.0.0.0:3000`, as required by many cloud hosts. For local-only use, set `HOST=127.0.0.1`. You do not need to install packages.
 
 ## Current chat behavior
 
@@ -21,10 +21,11 @@ Chat history is stored in this browser. To avoid presenting old starter-demo tex
 
 - `server.js` serves the website and validates `/api/chat` requests.
 - `server/ai-service.js` defines the provider-neutral AI service and handles configuration/provider errors.
-- `server/providers/registry.js` is where a verified provider adapter can be registered.
+- `server/providers/gemini.js` sends chat history to Gemini from the backend using the official `generateContent` REST API.
+- `server/providers/registry.js` registers the Gemini adapter.
 - `.env.example` shows the server-only settings; a real `.env` file is ignored by Git.
 
-The provider adapter contract is `generateReply({ apiKey, messages, signal })`, returning a non-empty text string. Add the provider implementation only after verifying its current free-tier terms and API documentation. Register it by name in `server/providers/registry.js`; then set that name as `AI_PROVIDER` and the provider key as `AI_API_KEY` in the project-root `.env` file. The adapter must send the key only from the backend, use the abort signal, validate provider responses, and never log or return the key.
+To enable Gemini, first verify its current model availability and pricing for your account. Copy `.env.example` to `.env`, set `AI_PROVIDER=gemini`, put the selected model ID in `GEMINI_MODEL`, and add your Gemini API key to `AI_API_KEY`. The model name and key are required: FRIDAY will not make provider calls until both are configured. For cloud hosting, set `AI_PROVIDER`, `GEMINI_MODEL`, and `AI_API_KEY` in the host's private environment/secret settings; set `HOST=0.0.0.0` and the host-provided `PORT` if needed. The server adapter sends the key only in the backend request header, enforces a request timeout, validates response text, and never logs or returns the key.
 
 Never put an API key in `script.js`, HTML, browser storage, screenshots, or a public repository. Keep `.env` private and rotate a key immediately if it is exposed.
 
@@ -35,10 +36,10 @@ You can run Node.js in Termux on the same Android phone:
 1. Install Termux from its official source and install Node.js with `pkg install nodejs git`.
 2. Clone this repository and change into its folder.
 3. After a provider has been verified, create the ignored `.env` file with its provider name and key. Do not send the key in chat or commit it.
-4. Run `npm start` in Termux, then open <http://127.0.0.1:8000> in the phone's browser.
+4. Set `HOST=127.0.0.1` and `PORT=3000`, run `npm start` in Termux, then open <http://127.0.0.1:3000> in the phone's browser.
 
-If FRIDAY runs on a different computer, `127.0.0.1` means that computer itself, not your phone. Do not change the server binding to `0.0.0.0` without adding authentication and deployment protections.
+If FRIDAY runs on a different computer, `127.0.0.1` means that computer itself, not your phone. Hosting FRIDAY publicly exposes the chat endpoint; add authentication and deployment protections before sharing a public deployment.
 
 ## Tests
 
-Run `npm test` to check static serving, security headers, request validation, and the expected “AI not configured” response. These tests do not call an AI provider or simulate AI answers.
+Run `npm test` to check static serving, security headers, request validation, provider request formatting, and the expected “AI not configured” response. Provider tests use mocked HTTP responses and do not call Gemini or verify a live AI response.
